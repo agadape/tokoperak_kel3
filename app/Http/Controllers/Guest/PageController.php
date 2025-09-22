@@ -12,7 +12,7 @@ class PageController extends Controller
 {
     public function index()
     {
-        $produks = Produk::with('kategoriProduk', 'fotoProduk')->get();
+        $produks = Produk::with('kategori_produk', 'foto_produk')->get();
         return view('guest.pages.index', [
             'produks' => $produks,
         ]);

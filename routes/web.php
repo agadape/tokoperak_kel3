@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\UsahaPengerajinController;
 use App\Http\Controllers\Admin\UsahaJenisController;
 use App\Http\Controllers\Admin\UsahaProdukController;
 use App\Http\Controllers\Guest\PageController;
+use App\Http\Controllers\CatalogController;
 
 // Authentication Routes
 Route::get('login', [AuthController::class, 'showLoginForm'])->name('loginForm');
@@ -28,6 +29,13 @@ Route::get('products', [PageController::class, 'products'])->name('guest-product
 Route::get('single-product', [PageController::class, 'singleProduct'])->name('guest-single-product');
 Route::get('produk/kategori/{slug}', [PageController::class, 'productsByCategory'])->name('guest-productsByCategory');
 Route::get('produk/{slug}', [PageController::class, 'singleProduct'])->name('guest-singleProduct');
+
+// Catalog Routes
+Route::get('catalog', [CatalogController::class, 'index'])->name('catalog.index');
+Route::get('catalog/kategori/{slug}', [CatalogController::class, 'productsByCategory'])->name('catalog.category');
+Route::get('catalog/search', [CatalogController::class, 'search'])->name('catalog.search');
+Route::get('catalog/filter', [CatalogController::class, 'filterByPrice'])->name('catalog.filter');
+Route::get('api/product/{id}', [CatalogController::class, 'getProductDetail'])->name('api.product.detail');
 
 
 Route::middleware(['role:admin'])->group(function () {

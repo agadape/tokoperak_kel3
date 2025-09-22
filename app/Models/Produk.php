@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Produk extends Model
 {
@@ -21,7 +22,7 @@ class Produk extends Model
         parent::boot();
 
         static::creating(function ($produk) {
-            $slug = \Str::slug($produk->nama_produk);
+            $slug = Str::slug($produk->nama_produk);
             $existingSlugCount = self::where('slug', $slug)->count();
             if ($existingSlugCount > 0) {
                 $slug .= '-' . ($existingSlugCount + 1);
@@ -30,17 +31,29 @@ class Produk extends Model
         });
 
         static::updating(function ($produk) {
-            $produk->slug = \Str::slug($produk->nama_produk);
+            $produk->slug = Str::slug($produk->nama_produk);
         });
     }
 
-    public function kategoriProduk()
+    public function kategori_produk()
     {
         return $this->belongsTo(KategoriProduk::class, 'kategori_produk_id');
     }
 
-    public function fotoProduk()
+    // Alias untuk backward compatibility
+    public function kategoriProduk()
+    {
+        return $this->kategori_produk();
+    }
+
+    public function foto_produk()
     {
         return $this->hasMany(FotoProduk::class, 'produk_id');
+    }
+
+    // Alias untuk backward compatibility
+    public function fotoProduk()
+    {
+        return $this->foto_produk();
     }
 }
